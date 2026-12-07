@@ -109,7 +109,7 @@ h1 {
 h2 {
   font-family: var(--font-sottotitoli);
   font-weight: 400;
-  font-size: 1.4rem;
+  font-size: 1.75rem; /* <-- Aumentato da 1.4rem */
   margin-bottom: 1rem;
 }
 
@@ -136,6 +136,10 @@ a:hover {
   color: var(--colore-terra);
 }
 
+strong {
+  font-weight: 600;
+}
+
 /* ==========================================================================
    5. HEADER FISSO (STICKY), LOGOTIPO CENTRATO E MENU
    ========================================================================== */
@@ -144,7 +148,7 @@ header {
   top: 0;
   z-index: 1000;
   background-color: var(--colore-superficie);
-  border-bottom: 2px solid var(--colore-oliva);
+  border-bottom: 7px solid var(--colore-oliva); /* <-- Aumentato da 2px a 4px */
   padding: 1rem;
   box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
 }
@@ -224,8 +228,6 @@ section {
 }
 
 .page-header {
-  border-left: 4px solid var(--colore-terra);
-  padding-left: 1rem;
   margin-bottom: 2rem;
 }
 
@@ -371,7 +373,7 @@ footer a {
   .hero-affiancata {
     flex-direction: row;
     justify-content: space-between;
-    align-items: center;
+    align-items: flex-start; /* <-- Cambiato da center a flex-start */
     gap: 2.5rem;
   }
 
