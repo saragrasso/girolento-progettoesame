@@ -2,7 +2,7 @@
 
 ## Sorgente
 Foglio Google pubblicato come CSV (scheda `percorsi`).
-Link: [incolla qui il link del CSV pubblicato]
+Link: [https://docs.google.com/spreadsheets/d/e/2PACX-1vQYEgiZmtUG6GUg5Mw8iuwf9RxDT54HLWO-JchNRR02HQMpioYvoz47icqNg7bIeBfx8qxcSK16BmNb/pub?gid=0&single=true&output=csv]
 
 ## Entità: percorso
 Un percorso cicloturistico proposto da GiroLento.
@@ -34,7 +34,7 @@ Un percorso cicloturistico proposto da GiroLento.
 7 righe (percorsi) al momento, aggiornabili senza limiti.
 
 ## Chi aggiorna i dati e come
-[Nome di tuo padre], titolare di GiroLento, modifica il foglio Google direttamente dal browser.
+[Giovanni Grasso], titolare di GiroLento, modifica il foglio Google direttamente dal browser.
 Il sito si aggiorna da solo: non serve toccare il codice.
 
 ## Che cosa mostra la pagina
