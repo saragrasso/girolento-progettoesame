@@ -2,40 +2,44 @@
 <html lang="it">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Percorsi – GiroLento</title>
-  <meta name="description" content="Tutte le cicloescursioni di GiroLento: percorsi corti e lunghi con lunghezza, durata e difficoltà.">
+  <meta name="description" content="Tutte le cicloescursioni di GiroLento in Salento">
   <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
-  <a class="salta-contenuto" href="#contenuto">Vai al contenuto</a>
 
-  <header class="intestazione">
-    <p class="logo">GiroLento</p>
+  <a href="#contenuto" class="skip-link">Vai al contenuto</a>
+
+  <header>
     <nav aria-label="Menu principale">
-      <ul class="menu">
+      <a href="index.html" class="logo">giro<span>lento</span></a>
+      <ul>
         <li><a href="index.html">Home</a></li>
         <li><a href="percorsi.html" aria-current="page">Percorsi</a></li>
         <li><a href="chi-sono.html">Chi sono</a></li>
-        <li><a href="faq.html">FAQ e contatti</a></li>
+        <li><a href="faq.html">FAQ</a></li>
       </ul>
     </nav>
   </header>
 
   <main id="contenuto">
-    <h1>I percorsi</h1>
-    <p>Scegli una cicloescursione e controlla il meteo del giorno.</p>
+    <section class="page-header">
+      <h1>I percorsi</h1>
+      <p>Scegli una cicloescursione e controlla il meteo del giorno.</p>
+    </section>
 
     <section aria-labelledby="elenco-percorsi">
       <h2 id="elenco-percorsi">Tutti i percorsi</h2>
       <div id="percorsi">
-        <p>Caricamento dei percorsi…</p>
+        <p class="stato-caricamento">Caricamento dei percorsi...</p>
       </div>
     </section>
   </main>
 
-  <footer class="piede">
-    <p>Testi e fotografie: © GiroLento, usati con il permesso dell’autore. Progetto d’esame di Ipermedia e AI.</p>
+  <footer>
+    <p>Testi e fotografie: &copy; GiroLento, usati con il permesso dell'autore. Progetto d'esame di Ipermedia e AI.</p>
   </footer>
+
 </body>
 </html>
