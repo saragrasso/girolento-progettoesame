@@ -17,7 +17,7 @@
       <ul>
         <li><a href="index.html">Home</a></li>
         <li><a href="chi-sono.html">Chi sono</a></li>
-        <li><a href="percorsi.html">Percorsi</a></li>
+        <li><a href="percorsi.html" aria-current="page">Percorsi</a></li>
         <li><a href="faq.html">FAQ</a></li>
       </ul>
     </nav>
@@ -66,12 +66,21 @@
       <div id="percorsi"></div>
     </section>
 
-    <section aria-labelledby="titolo-meteo">
-      <h2 id="titolo-meteo">Meteo nel Salento</h2>
-      <div id="meteo-box" class="card">
-        <p class="stato-caricamento">Caricamento previsioni meteo...</p>
-      </div>
-    </section>
+    <div class="meteo-sole-grid">
+      <section aria-labelledby="titolo-meteo">
+        <h2 id="titolo-meteo">Meteo nel Salento</h2>
+        <div id="meteo-box" class="card">
+          <p class="stato-caricamento">Caricamento previsioni meteo...</p>
+        </div>
+      </section>
+
+      <section aria-labelledby="titolo-sole">
+        <h2 id="titolo-sole">Alba e tramonto nel Salento</h2>
+        <div id="sole-box" class="card">
+          <p class="stato-caricamento">Caricamento orari di alba e tramonto...</p>
+        </div>
+      </section>
+    </div>
   </main>
 
   <footer>
@@ -80,6 +89,7 @@
 
   <script src="https://cdnjs.cloudflare.com/ajax/libs/PapaParse/5.4.1/papaparse.min.js"></script>
   <script src="js/meteo.js"></script>
+  <script src="js/sole.js"></script>
   <script src="js/percorsi.js"></script>
 
 </body>
