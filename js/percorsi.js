@@ -2,6 +2,8 @@ const URL_CSV = 'https://docs.google.com/spreadsheets/d/e/2PACX-1vQYEgiZmtUG6GUg
 
 const contenitorePercorsi = document.getElementById('percorsi');
 let tuttiIPercorsi = [];
+let percorsiFiltrati = [];
+let indiceCorrente = 0;
 
 const descrizioniCategorie = {
   Corti: `
@@ -60,33 +62,79 @@ function parseCSV(testoCSV) {
   return percorsi;
 }
 
-function mostraPercorsi(categoriaSelezionata) {
-  const filtrati = tuttiIPercorsi.filter(p => p.categoria === categoriaSelezionata);
+function renderizzaCarosello(categoriaSelezionata) {
   const htmlIntro = descrizioniCategorie[categoriaSelezionata] || '';
 
-  if (filtrati.length === 0) {
+  if (percorsiFiltrati.length === 0) {
     contenitorePercorsi.innerHTML = htmlIntro + '<p class="stato-vuoto">Nessun percorso trovato per questa categoria.</p>';
     return;
   }
 
-  let htmlGriglia = '<div class="percorsi-grid">';
-  filtrati.forEach(p => {
-    const durata = p.durata_ore ? `${p.durata_ore} ore` : 'n.d.';
-    htmlGriglia += `
-      <article class="card">
-        <img src="${p.immagine}" alt="${p.alt_immagine}" style="margin-bottom: 1rem;">
+  const p = percorsiFiltrati[indiceCorrente];
+  const durata = p.durata_ore ? `${p.durata_ore} h` : 'n.d.';
+
+  const htmlCarosello = `
+    <div class="carosello-wrapper">
+      <article class="card carosello-card">
+        <img src="${p.immagine}" alt="${p.alt_immagine}">
         <h3>${p.titolo}</h3>
-        <p><strong>Categoria:</strong> ${p.categoria} | <strong>Difficoltà:</strong> ${p.difficolta}</p>
-        <p><strong>Partenza:</strong> ${p.partenza}<br>
-           <strong>Distanza:</strong> ${p.km} km | <strong>Dislivello:</strong> ${p.dislivello_m} m | <strong>Durata:</strong> ${durata}</p>
+
+        <div class="percorso-badge-grid">
+          <div class="percorso-badge">
+            <span class="percorso-badge-label">Categoria</span>
+            <span class="percorso-badge-valore">${p.categoria}</span>
+          </div>
+          <div class="percorso-badge">
+            <span class="percorso-badge-label">Difficoltà</span>
+            <span class="percorso-badge-valore">${p.difficolta}</span>
+          </div>
+          <div class="percorso-badge">
+            <span class="percorso-badge-label">Durata</span>
+            <span class="percorso-badge-valore">${durata}</span>
+          </div>
+          <div class="percorso-badge">
+            <span class="percorso-badge-label">Partenza</span>
+            <span class="percorso-badge-valore">${p.partenza}</span>
+          </div>
+          <div class="percorso-badge">
+            <span class="percorso-badge-label">Distanza</span>
+            <span class="percorso-badge-valore">${p.km} km</span>
+          </div>
+          <div class="percorso-badge">
+            <span class="percorso-badge-label">Dislivello</span>
+            <span class="percorso-badge-valore">${p.dislivello_m} m</span>
+          </div>
+        </div>
+
         <p>${p.descrizione}</p>
         <p style="font-size: 0.8rem; opacity: 0.75; margin-bottom: 0;">${p.fonte_immagine}</p>
-      </article>
-    `;
-  });
-  htmlGriglia += '</div>';
 
-  contenitorePercorsi.innerHTML = htmlIntro + htmlGriglia;
+        <div class="carosello-controlli">
+          <button type="button" class="carosello-btn" id="btn-prev" aria-label="Percorso precedente">&#10094;</button>
+          <span class="carosello-contatore">${indiceCorrente + 1} / ${percorsiFiltrati.length}</span>
+          <button type="button" class="carosello-btn" id="btn-next" aria-label="Percorso successivo">&#10095;</button>
+        </div>
+      </article>
+    </div>
+  `;
+
+  contenitorePercorsi.innerHTML = htmlIntro + htmlCarosello;
+
+  document.getElementById('btn-prev').addEventListener('click', () => {
+    indiceCorrente = (indiceCorrente - 1 + percorsiFiltrati.length) % percorsiFiltrati.length;
+    renderizzaCarosello(categoriaSelezionata);
+  });
+
+  document.getElementById('btn-next').addEventListener('click', () => {
+    indiceCorrente = (indiceCorrente + 1) % percorsiFiltrati.length;
+    renderizzaCarosello(categoriaSelezionata);
+  });
+}
+
+function mostraPercorsi(categoriaSelezionata) {
+  percorsiFiltrati = tuttiIPercorsi.filter(p => p.categoria === categoriaSelezionata);
+  indiceCorrente = 0;
+  renderizzaCarosello(categoriaSelezionata);
 }
 
 function collegaBottoniFiltro() {
@@ -96,7 +144,6 @@ function collegaBottoniFiltro() {
       bottoni.forEach(b => b.classList.remove('attiva'));
       elemento.classList.add('attiva');
       mostraPercorsi(elemento.dataset.categoria);
-      // Riga dello scroll rimossa!
     });
   });
 

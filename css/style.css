@@ -1,10 +1,10 @@
 /* ==========================================================================
-   1. GOOGLE FONTS
+1. GOOGLE FONTS
    ========================================================================== */
 @import url('https://fonts.googleapis.com/css2?family=Beth+Ellen&family=Londrina+Solid:wght@300;400&family=Urbanist:wght@400;600;700&display=swap');
 
 /* ==========================================================================
-   2. VARIABILI (Palette Salento & Tipografia)
+2. VARIABILI (Palette Salento & Tipografia)
    ========================================================================== */
 :root {
   /* Colori principali */
@@ -30,7 +30,7 @@
 }
 
 /* ==========================================================================
-   3. RESET E ACCESSIBILITÀ DI BASE
+3. RESET E ACCESSIBILITÀ DI BASE
    ========================================================================== */
 *,
 *::before,
@@ -49,6 +49,7 @@ body {
   background-color: var(--colore-sfondo);
   color: var(--colore-testo);
   font-family: var(--font-testi);
+  font-size: 1.125rem; /* Testo leggermente più grande e leggibile */
   font-weight: 400;
   line-height: 1.65;
   overflow-x: hidden;
@@ -90,8 +91,12 @@ img {
 }
 
 /* ==========================================================================
-   4. TIPOGRAFIA
+4. TIPOGRAFIA
    ========================================================================== */
+h1, h2, h3, p {
+  overflow-wrap: break-word;
+}
+
 h1, h2, h3 {
   color: var(--colore-titoli);
   margin-top: 0;
@@ -109,14 +114,14 @@ h1 {
 h2 {
   font-family: var(--font-sottotitoli);
   font-weight: 400;
-  font-size: 1.75rem; /* <-- Aumentato da 1.4rem */
+  font-size: 1.75rem;
   margin-bottom: 1rem;
 }
 
 h3 {
   font-family: var(--font-titoli);
   font-weight: 400;
-  font-size: 1.35rem;
+  font-size: 1.4rem;
   margin-bottom: 0.5rem;
 }
 
@@ -141,15 +146,15 @@ strong {
 }
 
 /* ==========================================================================
-   5. HEADER FISSO (STICKY), LOGOTIPO CENTRATO E MENU
+5. HEADER FISSO (STICKY), LOGOTIPO CENTRATO E MENU
    ========================================================================== */
 header {
   position: sticky;
   top: 0;
   z-index: 1000;
   background-color: var(--colore-superficie);
-  border-bottom: 7px solid var(--colore-oliva); /* <-- Aumentato da 2px a 4px */
-  padding: 1rem;
+  border-bottom: 7px solid var(--colore-oliva);
+  padding: 0.85rem 1rem;
   box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
 }
 
@@ -161,13 +166,13 @@ header nav {
   flex-direction: column;
   align-items: center;
   text-align: center;
-  gap: 0.75rem;
+  gap: 0.5rem;
 }
 
 /* Logotipo "girolento" centrato */
 .logo {
   display: block;
-  margin: 0 auto 1.25rem auto;
+  margin: 0 auto 0.5rem auto;
   text-decoration: none;
   color: var(--colore-titoli);
   font-family: var(--font-titoli);
@@ -191,10 +196,11 @@ nav ul {
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
-  gap: 1rem;
+  gap: 0.5rem 1rem;
 }
 
 nav ul a {
+  display: inline-block;
   text-decoration: none;
   color: var(--colore-titoli);
   font-weight: 600;
@@ -213,14 +219,14 @@ nav ul a[aria-current="page"] {
 }
 
 /* ==========================================================================
-   6. CONTENUTO PRINCIPALE (MAIN E SEZIONI)
+6. CONTENUTO PRINCIPALE (MAIN E SEZIONI)
    ========================================================================== */
 main {
   flex: 1;
   width: 100%;
   max-width: var(--max-width);
   margin: 0 auto;
-  padding: 1.5rem 1rem;
+  padding: 1.5rem 1.25rem;
 }
 
 section {
@@ -242,15 +248,16 @@ section {
 .hero-testo,
 .hero-immagine {
   width: 100%;
+  min-width: 0;
 }
 
 /* ==========================================================================
-   7. CARD E GRIGLIA (utile per Percorsi e Home)
+7. CARD E GRIGLIA (utile per Percorsi e Home)
    ========================================================================== */
 .grid,
 .percorsi-grid {
   display: grid;
-  grid-template-columns: 1fr;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 290px), 1fr));
   gap: 1.5rem;
 }
 
@@ -260,27 +267,21 @@ section {
   border-radius: var(--radius);
   padding: 1.25rem;
   box-shadow: 0 2px 6px rgba(0, 0, 0, 0.04);
+  min-width: 0;
 }
 
 .card img {
   width: 100%;
-  aspect-ratio: 1 / 1;    /* <-- Le rende tutte quadrate */
-  object-fit: cover;      /* <-- Ritaglia i bordi in eccesso senza deformare la foto */
+  aspect-ratio: 1 / 1;
+  object-fit: cover;
 }
 
 /* Box introduttivi Corti e Lunghi */
 .categorie-intro {
   display: grid;
-  grid-template-columns: 1fr;
-  gap: 2rem;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1.5rem;
   margin-bottom: 3rem;
-}
-
-@media (min-width: 768px) {
-  .categorie-intro {
-    grid-template-columns: repeat(2, 1fr);
-    gap: 3rem;
-  }
 }
 
 .categoria-box {
@@ -291,6 +292,7 @@ section {
   padding: 0.75rem;
   border-radius: 6px;
   transition: background-color 0.2s ease;
+  min-width: 0;
 }
 
 .categoria-box:hover {
@@ -318,8 +320,12 @@ section {
   box-shadow: 0 2px 6px rgba(0, 0, 0, 0.06);
 }
 
+.categoria-testo {
+  min-width: 0;
+}
+
 .categoria-testo h3 {
-  font-family: var(--font-testo);
+  font-family: var(--font-testi);
   font-weight: 600;
   text-transform: uppercase;
   letter-spacing: 0.04em;
@@ -332,8 +338,107 @@ section {
   margin-bottom: 0;
 }
 
+/* Carosello percorsi */
+.carosello-wrapper {
+  max-width: 780px;
+  margin: 0 auto;
+}
+
+.carosello-card {
+  padding: 1.5rem;
+}
+
+.carosello-card img {
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+  margin-bottom: 1.25rem;
+}
+
+.carosello-card h3 {
+  font-size: 1.9rem;
+  margin-bottom: 0.75rem;
+}
+
+/* Griglia dei badge informativi */
+.percorso-badge-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 0.75rem;
+  margin: 1.25rem 0 1.5rem 0;
+}
+
+@media (min-width: 600px) {
+  .percorso-badge-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+.percorso-badge {
+  background-color: var(--colore-sfondo);
+  border: 1px solid var(--colore-bordo);
+  border-radius: 6px;
+  padding: 0.55rem 0.75rem;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.percorso-badge-label {
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--colore-oliva);
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.percorso-badge-valore {
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--colore-titoli);
+  line-height: 1.3;
+}
+
+/* Controlli dentro la card */
+.carosello-controlli {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 1.5rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--colore-bordo);
+}
+
+.carosello-btn {
+  background-color: var(--colore-oliva);
+  color: var(--colore-superficie);
+  border: none;
+  border-radius: 6px;
+  width: 44px;
+  height: 44px;
+  font-size: 1.2rem;
+  font-weight: 700;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background-color 0.2s ease;
+}
+
+.carosello-btn:hover {
+  background-color: var(--colore-terra);
+}
+
+.carosello-contatore {
+  font-weight: 600;
+  color: var(--colore-titoli);
+  font-size: 0.95rem;
+}
+
 /* ==========================================================================
-   8. FAQ (<details> e <summary>)
+8. FAQ (<details> e <summary>)
    ========================================================================== */
 .faq-list h2 {
   margin-top: 2rem;
@@ -365,7 +470,7 @@ details p {
 }
 
 /* ==========================================================================
-   9. STATI DATI / API (Caricamento, Errore, Vuoto)
+9. STATI DATI / API (Caricamento, Errore, Vuoto)
    ========================================================================== */
 .stato-caricamento,
 .stato-vuoto,
@@ -393,17 +498,21 @@ details p {
 }
 
 /* ==========================================================================
-   10. PULSANTI (.btn) E FOOTER
+10. PULSANTI (.btn) E FOOTER
    ========================================================================== */
 .btn {
   display: inline-block;
   background-color: var(--colore-oliva);
   color: var(--colore-superficie);
   text-decoration: none;
+  font-family: inherit;
+  font-size: 1rem;
   font-weight: 600;
   padding: 0.65rem 1.25rem;
+  border: none;
   border-radius: 4px;
   margin-top: 0.5rem;
+  cursor: pointer;
   transition: background-color 0.2s ease;
 }
 
@@ -417,7 +526,7 @@ footer {
   color: var(--colore-sfondo);
   text-align: center;
   padding: 1.5rem 1rem;
-  font-size: 0.9rem;
+  font-size: 0.95rem;
 }
 
 footer p {
@@ -428,24 +537,8 @@ footer a {
   color: var(--colore-sfondo);
 }
 
-.btn {
-  display: inline-block;
-  background-color: var(--colore-oliva);
-  color: var(--colore-superficie);
-  text-decoration: none;
-  font-family: inherit;   /* <-- Usa Urbanist come il resto del sito */
-  font-size: 1rem;        /* <-- Stessa grandezza del testo */
-  font-weight: 600;
-  padding: 0.65rem 1.25rem;
-  border: none;           /* <-- Toglie il bordo grigio del browser */
-  border-radius: 4px;
-  margin-top: 0.5rem;
-  cursor: pointer;        /* <-- Fa apparire la manina al passaggio del mouse */
-  transition: background-color 0.2s ease;
-}
-
 /* ==========================================================================
-   11. RESPONSIVE (Tablet 768px e Desktop 1280px)
+11. RESPONSIVE (Tablet 768px e Desktop 1280px)
    ========================================================================== */
 @media (min-width: 768px) {
   main {
@@ -459,7 +552,7 @@ footer a {
   .hero-affiancata {
     flex-direction: row;
     justify-content: space-between;
-    align-items: flex-start; /* <-- Cambiato da center a flex-start */
+    align-items: flex-start;
     gap: 2.5rem;
   }
 
@@ -468,19 +561,14 @@ footer a {
     flex: 1;
   }
 
-  .grid,
-  .percorsi-grid {
-    grid-template-columns: repeat(2, 1fr);
+  .categorie-intro {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 3rem;
   }
 }
 
 @media (min-width: 1280px) {
   h1 {
     font-size: 3.25rem;
-  }
-
-  .grid,
-  .percorsi-grid {
-    grid-template-columns: repeat(3, 1fr);
   }
 }
