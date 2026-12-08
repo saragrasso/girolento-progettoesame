@@ -3,6 +3,24 @@ const URL_CSV = 'https://docs.google.com/spreadsheets/d/e/2PACX-1vQYEgiZmtUG6GUg
 const contenitorePercorsi = document.getElementById('percorsi');
 let tuttiIPercorsi = [];
 
+const descrizioniCategorie = {
+  Corti: `
+    <div class="categoria-descrizione">
+      <h2>I Corti</h2>
+      <p><strong>I corti</strong> sono le nostre proposte di cicloescursioni per quando il tempo per la <strong>pedalata lenta</strong> è poco, ma si ha ugualmente voglia di fare un giro e conoscere almeno una piccola parte di territorio.</p>
+      <p>Oppure possono diventare le <strong>proposte per i mesi estivi di luglio e agosto</strong>, quando è opportuno non sfidare i caldi raggi e l'afa della tarda mattinata o del primo pomeriggio; si può scegliere di pedalare lentamente godendo della frescura e della luce nelle prime ore del mattino o del tardo pomeriggio, fermandosi ad ammirare il sorgere del sole sui filari della vigna o gustandosi un bel tramonto dalle piccole alture che guardano il mare.</p>
+      <p>Oppure ancora possono essere le proposte di <strong>cicloescursioni notturne</strong>; quelle fatte dopo il tramonto percorrendo (sempre in piena sicurezza) strade illuminate solo dalla luce dei fari della bici che ci porteranno a pedalare in una atmosfera particolarmente affascinante tra l'ascolto del canto di un assiolo e lo scorgere di una stella cadente.</p>
+    </div>
+  `,
+  Lunghi: `
+    <div class="categoria-descrizione">
+      <h2>I Lunghi</h2>
+      <p>Con <strong>I Lunghi</strong> vi proponiamo delle cicloescursioni che coprono un'intera giornata, con percorsi facili che arrivano <strong>al massimo a 70 – 80 chilometri</strong> e che comunque prevedono numerose soste, perché noi siamo lenti, no?</p>
+      <p>A volte il pranzo sarà autogestito, altre volte magari, verrà proposto un pranzo leggero in qualche struttura caratteristica che incontreremo lungo il tragitto; sosta che permette di completare la conoscenza visiva e olfattiva che la pedalata regala, con quella gustativa delle ricette locali che ci verranno proposte, magari ulteriormente arricchita dall'ascolto di qualche <strong>racconto di vita</strong> di chi abita da sempre i luoghi che attraverseremo.</p>
+    </div>
+  `
+};
+
 function parseRigaCSV(riga) {
   const risultato = [];
   let valoreCorrente = '';
@@ -44,9 +62,10 @@ function parseCSV(testoCSV) {
 
 function mostraPercorsi(categoriaSelezionata) {
   const filtrati = tuttiIPercorsi.filter(p => p.categoria === categoriaSelezionata);
+  const htmlIntro = descrizioniCategorie[categoriaSelezionata] || '';
 
   if (filtrati.length === 0) {
-    contenitorePercorsi.innerHTML = '<p class="stato-vuoto">Nessun percorso trovato per questa categoria.</p>';
+    contenitorePercorsi.innerHTML = htmlIntro + '<p class="stato-vuoto">Nessun percorso trovato per questa categoria.</p>';
     return;
   }
 
@@ -67,16 +86,29 @@ function mostraPercorsi(categoriaSelezionata) {
   });
   htmlGriglia += '</div>';
 
-  contenitorePercorsi.innerHTML = htmlGriglia;
+  contenitorePercorsi.innerHTML = htmlIntro + htmlGriglia;
 }
 
 function collegaBottoniFiltro() {
-  document.querySelectorAll('[data-categoria]').forEach(elemento => {
+  const bottoni = document.querySelectorAll('[data-categoria]');
+  bottoni.forEach(elemento => {
     elemento.addEventListener('click', () => {
+      bottoni.forEach(b => b.classList.remove('attiva'));
+      elemento.classList.add('attiva');
       mostraPercorsi(elemento.dataset.categoria);
-      contenitorePercorsi.scrollIntoView({ behavior: 'smooth' });
+      // Riga dello scroll rimossa!
     });
   });
+
+  // Cliccando su "Tutti i percorsi" si torna allo stato iniziale
+  const titoloTutti = document.getElementById('elenco-percorsi');
+  if (titoloTutti) {
+    titoloTutti.style.cursor = 'pointer';
+    titoloTutti.addEventListener('click', () => {
+      bottoni.forEach(b => b.classList.remove('attiva'));
+      contenitorePercorsi.innerHTML = '';
+    });
+  }
 }
 
 async function inizializza() {
