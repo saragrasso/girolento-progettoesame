@@ -16,8 +16,8 @@
       <a href="index.html" class="logo">giro<span>lento</span></a>
       <ul>
         <li><a href="index.html">Home</a></li>
-        <li><a href="percorsi.html" aria-current="page">Percorsi</a></li>
         <li><a href="chi-sono.html">Chi sono</a></li>
+        <li><a href="percorsi.html">Percorsi</a></li>
         <li><a href="faq.html">FAQ</a></li>
       </ul>
     </nav>
@@ -25,14 +25,51 @@
 
   <main id="contenuto">
     <section class="page-header">
-      <h1>I percorsi</h1>
-      <p>Scegli una cicloescursione e controlla il meteo del giorno.</p>
+      <h1>Esplora il territorio attraverso itinerari in bici autentici e coinvolgenti</h1>
+      <p>Scopri i nostri percorsi unici e le guide esperte che rendono ogni escursione indimenticabile e sicura. Non dimenticare di controllare il meteo!</p>
     </section>
 
     <section aria-labelledby="elenco-percorsi">
       <h2 id="elenco-percorsi">Tutti i percorsi</h2>
-      <div id="percorsi">
-        <p class="stato-caricamento">Caricamento dei percorsi...</p>
+
+      <div class="categorie-intro" aria-label="Tipologie di percorsi">
+        <div class="categoria-box" data-categoria="Corti" role="button" tabindex="0">
+          <div class="categoria-icona" aria-hidden="true">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="12" cy="7" r="3"></circle>
+              <circle cx="7" cy="16" r="3"></circle>
+              <circle cx="17" cy="16" r="3"></circle>
+            </svg>
+          </div>
+          <div class="categoria-testo">
+            <h3>I Corti</h3>
+            <p>Percorsi pensati per accompagnarti passo dopo passo, dal principiante al ciclista esperto.</p>
+          </div>
+        </div>
+
+        <div class="categoria-box" data-categoria="Lunghi" role="button" tabindex="0">
+          <div class="categoria-icona" aria-hidden="true">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="7.5" cy="7.5" r="3"></circle>
+              <circle cx="16.5" cy="7.5" r="3"></circle>
+              <circle cx="7.5" cy="16.5" r="3"></circle>
+              <circle cx="16.5" cy="16.5" r="3"></circle>
+            </svg>
+          </div>
+          <div class="categoria-testo">
+            <h3>I Lunghi</h3>
+            <p>Itinerari che combinano paesaggi mozzafiato con incontri culturali autentici e sostenibili.</p>
+          </div>
+        </div>
+      </div>
+
+      <div id="percorsi"></div>
+    </section>
+
+    <section aria-labelledby="titolo-meteo">
+      <h2 id="titolo-meteo">Meteo nel Salento</h2>
+      <div id="meteo-box" class="card">
+        <p class="stato-caricamento">Caricamento previsioni meteo...</p>
       </div>
     </section>
   </main>
@@ -40,6 +77,9 @@
   <footer>
     <p>Testi e fotografie: &copy; GiroLento, usati con il permesso dell'autore. Progetto d'esame di Ipermedia e AI.</p>
   </footer>
+
+  <script src="js/meteo.js"></script>
+  <script src="js/percorsi.js"></script>
 
 </body>
 </html>
