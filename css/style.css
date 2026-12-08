@@ -604,6 +604,16 @@ footer a {
 11. RESPONSIVE (Tablet 768px e Desktop 1280px)
    ========================================================================== */
 @media (min-width: 768px) {
+  header nav {
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .logo {
+    margin: 0;
+  }
+
   main {
     padding: 2rem 1.5rem;
   }
