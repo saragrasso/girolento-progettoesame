@@ -23,45 +23,6 @@ const descrizioniCategorie = {
   `
 };
 
-function parseRigaCSV(riga) {
-  const risultato = [];
-  let valoreCorrente = '';
-  let dentroVirgolette = false;
-
-  for (let i = 0; i < riga.length; i++) {
-    const char = riga[i];
-    if (char === '"') {
-      dentroVirgolette = !dentroVirgolette;
-    } else if (char === ',' && !dentroVirgolette) {
-      risultato.push(valoreCorrente.trim());
-      valoreCorrente = '';
-    } else {
-      valoreCorrente += char;
-    }
-  }
-  risultato.push(valoreCorrente.trim());
-  return risultato;
-}
-
-function parseCSV(testoCSV) {
-  const righe = testoCSV.trim().split(/\r?\n/);
-  if (righe.length < 2) return [];
-
-  const intestazioni = parseRigaCSV(righe[0]);
-  const percorsi = [];
-
-  for (let i = 1; i < righe.length; i++) {
-    if (!righe[i].trim()) continue;
-    const valori = parseRigaCSV(righe[i]);
-    const percorso = {};
-    intestazioni.forEach((chiave, indice) => {
-      percorso[chiave] = valori[indice] || '';
-    });
-    percorsi.push(percorso);
-  }
-  return percorsi;
-}
-
 function renderizzaCarosello(categoriaSelezionata) {
   const htmlIntro = descrizioniCategorie[categoriaSelezionata] || '';
 
@@ -164,7 +125,11 @@ async function inizializza() {
     if (!risposta.ok) throw new Error('Impossibile caricare i dati');
 
     const testo = await risposta.text();
-    tuttiIPercorsi = parseCSV(testo);
+    const risultato = Papa.parse(testo, {
+      header: true,
+      skipEmptyLines: true
+    });
+    tuttiIPercorsi = risultato.data;
     collegaBottoniFiltro();
   } catch (errore) {
     contenitorePercorsi.innerHTML = '<p class="stato-errore">Si è verificato un errore nel caricamento dei percorsi. Riprova più tardi.</p>';
