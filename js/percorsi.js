@@ -100,11 +100,21 @@ function mostraPercorsi(categoriaSelezionata) {
 
 function collegaBottoniFiltro() {
   const bottoni = document.querySelectorAll('[data-categoria]');
+
+  const attivaCategoria = (elemento) => {
+    bottoni.forEach(b => b.classList.remove('attiva'));
+    elemento.classList.add('attiva');
+    mostraPercorsi(elemento.dataset.categoria);
+  };
+
   bottoni.forEach(elemento => {
-    elemento.addEventListener('click', () => {
-      bottoni.forEach(b => b.classList.remove('attiva'));
-      elemento.classList.add('attiva');
-      mostraPercorsi(elemento.dataset.categoria);
+    elemento.addEventListener('click', () => attivaCategoria(elemento));
+
+    elemento.addEventListener('keydown', (evento) => {
+      if (evento.key === 'Enter' || evento.key === ' ') {
+        evento.preventDefault();
+        attivaCategoria(elemento);
+      }
     });
   });
 
